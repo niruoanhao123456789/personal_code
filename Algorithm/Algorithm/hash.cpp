@@ -2,6 +2,7 @@
 #include<string>
 #include<vector>
 #include<unordered_map>
+#include<unordered_set>
 #include<algorithm>
 using namespace std;
 
@@ -87,6 +88,30 @@ using namespace std;
 //        for (auto& strs : hash)
 //        {
 //            ret.push_back(strs.second);
+//        }
+//        return ret;
+//    }
+//};
+
+
+// https://leetcode.cn/problems/longest-consecutive-sequence/description/
+//class Solution {
+//public:
+//    int longestConsecutive(vector<int>& nums) {
+//        unordered_set<int> hash(nums.begin(), nums.end());
+//        int ret = 0;
+//        for (auto& e : hash)
+//        {
+//            // 寻找起点
+//            if (hash.count(e - 1))
+//                continue;
+//
+//            int next = e + 1;
+//            while (hash.count(next))
+//            {
+//                next++;
+//            }
+//            ret = max(ret, next - e);
 //        }
 //        return ret;
 //    }
