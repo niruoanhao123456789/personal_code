@@ -3,6 +3,8 @@
 #include <vector>
 #include <unordered_map>
 #include <tuple>
+#include <array>
+#include <optional>
 using namespace std;
 
 // 结构化绑定是⼀个语法糖，它允许你从⼀个数组、结构体、元组或类似的拥有多个数据成员的对象中，⼀次性声明并初始化多个变量
@@ -319,3 +321,277 @@ using namespace std;
 // 带初始值的⼆元左折叠(init op ... op pack)
 // 展开形式：((((init op pack1) op pack2) op ...) op packN)
 // 计算顺序：从左向右
+
+
+// 一元左折叠
+//template<typename... Args>
+//bool all(Args... args)
+//{
+//	return (... && args);
+//}
+//
+//// 一元右折叠
+//template<typename... Args>
+//auto sum(Args... args)
+//{
+//	return (args + ...);
+//}
+//
+//int main()
+//{
+//	cout << all(true, true, true, false) << endl;
+//	cout << sum(1, 2, 3, 4);
+//
+//	return 0;
+//}
+
+// 二元左折叠
+//template<typename... Strings>
+//string concat_left(Strings... strs)
+//{
+//	return (string("%%") + ... + strs);
+//}
+//
+//// 二元右折叠，初始值为空字符串
+//template<typename... Strings>
+//string concat_right(Strings... strs)
+//{
+//	return (strs + ... + string("%%"));
+//}
+//
+//// ⼆元左折叠
+//template<typename... Args>
+//void print(Args&&... args) {
+//	(std::cout << ... << args) << '\n';
+//	// 等价于 (((std::cout << arg1) << arg2) << ...) << argN;
+//} 
+//
+//// ⼀个更⾼级的技巧：使⽤逗号运算符和lambda来添加分隔符
+//template<typename... Args>
+//void print_with_separator(Args&&... args) {
+//	auto print_elem = [](const auto& x) {
+//		std::cout << x << " ";
+//		};
+//	(..., print_elem(args)); // ⼀元左折叠：
+//	// ((print_elem(arg1),print_elem(arg2)), print_elem(arg3))
+//	std::cout << std::endl;
+//} 
+//
+//template<typename T, typename... Args>
+//void push_back_vec(std::vector<T>& v, Args&&... args)
+//{
+//	(v.push_back(std::forward<Args>(args)), ...);
+//}
+//
+//int main() {
+//	std::cout << concat_left("x", "y", "z") << "\n";
+//	std::cout << concat_right("x", "y", "z") << "\n";
+//	print(1, "hello", 3.14); // 输出 "1hello3.14"
+//	print_with_separator(1, "hello", 3.14); // 输出 "1 hello 3.14"
+//	std::vector<int> v;
+//	push_back_vec(v, 1, 2, 3, 4);
+//	for (int i : v)
+//		std::cout << i << ' ';
+//	std::cout << '\n';
+//
+//	return 0;
+//}
+
+
+// 当参数包为空时，折叠表达式的⾏为取决于操作符和是否有初始值：
+ //对于⼀元折叠（没有初始值）：
+ //如果对空包使⽤&& ，其值为  true 。
+ //如果对空包使⽤ || ，其值为  false 。
+ //如果对空包使⽤, ，其值为  void() 。
+ //对其他所有操作符使⽤⼀元折叠会导致编译错误。
+
+ //对于⼆元折叠（有初始值）：
+ //如果参数包为空，表达式的结果就是初始值  init
+
+//template<typename... Args>
+//bool all(Args... args)
+//{
+//	return (...&&ags);
+//}
+//
+//template<typename... Args>
+//auto sum(Args... args)
+//{
+//	return (args + ...);
+//}
+//
+//int main()
+//{
+//	cout << all() << endl;
+//	cout << sum() << endl;
+//
+//	return 0;
+//}
+
+// 类模板参数⾃动推导
+// C++17 引⼊了类模板参数⾃动推导，其允许编译器根据构造函数的参数⾃动推导模板参数类型，从⽽简化类模板的实例化
+//
+//int main()
+//{
+//	// C++17之前需要指定模板参数
+//	vector<int> v1 = { 1,2,3 };
+//
+//	// C++17可以自动推导
+//	vector v2 = { 4,5,6 };		  // 推导为vector<int>
+//	vector v3{ "hello","world" }; // 推导为vector<const char*>
+//
+//	vector v4(10, 1);
+//	vector v5(v1.begin(), v1.end());
+//
+//	// vector v6; // 报错
+//
+//	std::cout << typeid(v2).name() << std::endl;
+//	std::cout << typeid(v3).name() << std::endl;
+//	std::cout << typeid(v4).name() << std::endl;
+//	std::cout << typeid(v5).name() << std::endl;
+//
+//	// 类似地适⽤于其他容器
+//	std::array a = { 1, 2, 3 }; // 推导为array<int, 3>
+//	std::pair p(1, 2.0); // 推导为pair<int, double>
+//	std::tuple t(1, 2.0, "three"); // 推导为tuple<int, double, const char*>
+//	std::cout << "v2 size: " << v2.size() << std::endl;
+//	std::cout << "a size: " << a.size() << std::endl;
+//	std::cout << "p first: " << p.first << ", second: " << p.second << std::endl;
+//
+//	return 0;
+//}
+
+// 非类型模板参数
+// ⾮类型模板参数是⼀个具有特定类型的常量值
+// C++17 之前，⾮类型模板参数的类型必须被明确指定
+// C++17 允许我们使⽤  auto  关键字作为⾮类型模板参数的占位符，编译器会根据实例化时提供的实参⾃动推导出该参数的类型
+// 在 C++20 之前，⾮类型模板参数的类型被严格限制在：整型/枚举类型/指针类型/左值引⽤ / std::nullptr_t
+// ++20 打破了这⼀限制，允许浮点数，允许你使⽤满⾜特定条件的类类型（称为“字⾯量类类型”）的对象作为编译期常量，并传递给模板
+//
+//template<auto Value>
+//void printValue()
+//{
+//	cout << "Type: " << typeid(Value).name() << endl;
+//}
+//
+//// ⼀个简单的字⾯量类类型
+//struct Point
+//{
+//	int x;
+//	int y;
+//};
+//
+//template<auto... Value>
+//struct ValueList
+//{
+//	ValueList()
+//	{
+//		((cout << Value << " "), ...);
+//	}
+//}; // ⼀个编译期的值列表
+//
+//const char arr[] = "hello";
+//int main()
+//{
+//	printValue<42>(); // auto 被推导为 int
+//	printValue<3.14>(); // auto 被推导为 double C++20开始才⽀持
+//	printValue<'A'>(); // auto 被推导为 char
+//	printValue<true>(); // auto 被推导为 bool
+//	printValue<nullptr>(); // auto 被推导为 nullptr_t
+//	// printValue<"hello">(); // 错误：字符串字⾯量不能作为⾮类型模板参数
+//	printValue<arr>(); // auto 被推导为 const char*
+//
+//	// C++20开始⽀持字⾯量类类型作为⾮类型模板参数
+//	printValue < Point{ 10, 20 } > ();
+//	constexpr std::array arr{ 1, 2, 3, 4, 5 };
+//	printValue<arr>();
+//	// 计算值列表中的值的类型
+//	ValueList<1, 2.2, 'a'> vl;
+//
+//	return 0;
+//}
+
+
+// 嵌套命名空间
+// C++17之前的嵌套命名空间
+//namespace A {
+//	namespace B {
+//		namespace C {
+//			void foo() {
+//				std::cout << "Old nested namespace style" << std::endl;
+//			}
+//		}
+//	}
+//}
+//
+//// C++17的简洁嵌套命名空间
+//namespace A::B::C
+//{
+//	void bar()
+//	{
+//		cout << "New nested namespace style" << std::endl;
+//	}
+//}
+//
+//namespace A::B
+//{
+//	void qux()
+//	{
+//		cout<< "Partially nested namespace" << std::endl;
+//	}
+//}
+//
+//int main()
+//{
+//	A::B::C::foo();
+//	A::B::C::bar();
+//	A::B::qux();
+//
+//	return 0;
+//}
+
+
+//  __has_include
+// __has_include 是 C++17 引⼊的⼀个特殊预处理器功能，⽤于在编译时检查某个头⽂件是否可以被包含
+// 主要⽬的是为了编写跨平台或跨编译器的可移植代码
+
+//// ⽰例1: 检查标准库头⽂件
+//#if __has_include(<optional>)
+//	#include <optional>
+//	#define HAS_OPTIONAL 1
+//#else
+//    #define HAS_OPTIONAL 0
+//#endif
+//
+//// ⽰例2: 检查⾃定义头⽂件
+//#if __has_include("my_header.h")
+//#include "my_header.h"
+//    #define HAS_MY_HEADER 1
+//#else
+//	#define HAS_MY_HEADER 0
+//#endif
+//
+//// ⽰例3：检查是否⽀持⽂件系统相关库
+//#if __has_include(<filesystem>)
+//	#include <filesystem>
+//	namespace fs = std::filesystem;
+//#elif __has_include(<experimental / filesystem>)
+//    #include <experimental/filesystem>
+//    namespace fs = std::experimental::filesystem;
+//#else
+//    #error "需要 filesystem ⽀持"
+//#endif
+//
+//int main() {
+//	std::cout << "Optional support: " << HAS_OPTIONAL << std::endl;
+//	std::cout << "My header support: " << HAS_MY_HEADER << std::endl;
+//	// 实际使⽤
+//#if HAS_OPTIONAL
+//	std::optional<int> opt = 42;
+//	std::cout << "Optional value: " << *opt << std::endl;
+//#else
+//	std::cout << "Optional not available" << std::endl;
+//#endif
+//
+//	return 0;
+//}
