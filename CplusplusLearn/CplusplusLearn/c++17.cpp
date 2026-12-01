@@ -595,3 +595,22 @@ using namespace std;
 //
 //	return 0;
 //}
+
+
+// 并⾏算法 
+// 并⾏算法通过在现有标准库算法基础上添加执⾏策略(execution policy)参数来实现并⾏化。
+// 这些策略告诉算法如何执⾏，C++17 定义了三种执⾏策略：
+// a.顺序执⾏(sequenced_policy)
+// 标识符 : std::execution::seq
+// 保证执⾏是顺序的，如同没有指定策略⼀样
+// 
+// b.并⾏执⾏(parallel_policy)
+// 标识符 : std::execution::par
+// 允许算法以多线程并⾏执⾏
+// 
+// c.并⾏ + 向量化执⾏(parallel_unsequenced_policy)
+// 标识符 : std::execution::par_unseq
+// 允许并⾏化和向量化(如SIMD指令)
+// 
+// d.向量化执⾏(unsequenced_policy)
+//  允许并⾏化和向量化(如SIMD指令)

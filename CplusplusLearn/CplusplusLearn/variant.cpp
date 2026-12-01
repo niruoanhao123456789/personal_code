@@ -6,7 +6,8 @@
 #include <array>
 #include <variant>
 #include <type_traits>
-#include <quoted>
+#include <iomanip>
+
 using namespace std;
 
 // std::variant  是 C++17 标准库中加⼊的⼀个类模板，它代表⼀个类型安全的联合体（union）。它可以持有其模板参数列表中指定的任何⼀种类型的值
@@ -80,77 +81,77 @@ using namespace std;
 // 这是最类型安全、最清晰的⽅式。第⼀个参数访问者是⼀个可调⽤对象，通常是⼀个重载了operator()的类（或者使⽤lambda表达式结合overloaded技巧）
 // std::visit会把std::variant对象中存储的值取出来，作为参数传给visitor可调⽤处理
 //
-using value_t = std::variant<int, double, std::string>;
-
-struct VisitorOP 
-{
-	void operator()(int i) const
-	{
-		cout << "double: " << i << endl;
-	}
-
-	void operator()(double d) const
-	{
-		std::cout << "double: " << d << '\n';
-	} 
-	
-	void operator()(const std::string& s) const {
-		std::cout << "string: " << s << '\n';
-	}
-};
-
-template<class... Ts>
-struct overloaded :Ts...{using Ts::operator()...;};
-
-template<class... Ts>
-overloaded(Ts...) -> overloaded<Ts...>;
-
-int main()
-{
-	vector<value_t> vec = { 10,1.5,"hello" };
-
-	for (auto& v : vec)
-	{
-		visit(VisitorOP(), v);
-	}
-	cout << endl;
-
-	for (auto& v : vec)
-	{
-		// 1. void visitor, only called for side - effects(here, for I / O)
-		visit([](auto&& arg) { cout << arg;}, v);
-
-		// 2. value-returning visitor, demonstrates the idiom of returning another variant
-		value_t w = visit([](auto&& arg)->value_t {return arg + arg;}, v);
-	
-		// 3. type-matching visitor: a lambda that handles each type differently
-		std::cout << ". After doubling, variant holds ";
-		std::visit([](auto&& arg)
-			{
-				using T = std::decay_t<decltype(arg)>;
-				if constexpr (std::is_same_v<T, int>)
-					std::cout << "int with value " << arg << '\n';
-				else if constexpr (std::is_same_v<T, double>)
-					std::cout << "double with value " << arg << '\n';
-				else if constexpr (std::is_same_v<T, std::string>)
-					std::cout << "std::string with value " << std::quoted(arg)
-					<< '\n';
-				else
-					static_assert(false, "non-exhaustive visitor!");
-			}, w);
-	}
-
-	std::cout << '\n';
-
-	for (auto& v : vec)
-	{
-		// 4. another type-matching visitor: a class with 3 overloaded
-		std::visit(overloaded{
-			[](int arg) { std::cout << arg << ' '; },
-			[](double arg) { std::cout << arg << ' '; },
-			[](const std::string& arg) { std::cout << arg << ' '; }
-			}, v);
-	}
-
-	return 0;
-}
+//using value_t = std::variant<int, double, std::string>;
+//
+//struct VisitorOP 
+//{
+//	void operator()(int i) const
+//	{
+//		cout << "double: " << i << endl;
+//	}
+//
+//	void operator()(double d) const
+//	{
+//		std::cout << "double: " << d << '\n';
+//	} 
+//	
+//	void operator()(const std::string& s) const {
+//		std::cout << "string: " << s << '\n';
+//	}
+//};
+//
+//template<class... Ts>
+//struct overloaded :Ts...{using Ts::operator()...;};
+//
+//template<class... Ts>
+//overloaded(Ts...) -> overloaded<Ts...>;
+//
+//int main()
+//{
+//	vector<value_t> vec = { 10,1.5,"hello" };
+//
+//	for (auto& v : vec)
+//	{
+//		visit(VisitorOP(), v);
+//	}
+//	cout << endl;
+//
+//	for (auto& v : vec)
+//	{
+//		// 1. void visitor, only called for side - effects(here, for I / O)
+//		visit([](auto&& arg) { cout << arg;}, v);
+//
+//		// 2. value-returning visitor, demonstrates the idiom of returning another variant
+//		value_t w = visit([](auto&& arg)->value_t {return arg + arg;}, v);
+//	
+//		// 3. type-matching visitor: a lambda that handles each type differently
+//		std::cout << ". After doubling, variant holds ";
+//		std::visit([](auto&& arg)
+//			{
+//				using T = std::decay_t<decltype(arg)>;
+//				if constexpr (std::is_same_v<T, int>)
+//					std::cout << "int with value " << arg << '\n';
+//				else if constexpr (std::is_same_v<T, double>)
+//					std::cout << "double with value " << arg << '\n';
+//				else if constexpr (std::is_same_v<T, std::string>)
+//					std::cout << "std::string with value " << std::quoted(arg)
+//					<< '\n';
+//				else
+//					static_assert(false, "non-exhaustive visitor!");
+//			}, w);
+//	}
+//
+//	std::cout << '\n';
+//
+//	for (auto& v : vec)
+//	{
+//		// 4. another type-matching visitor: a class with 3 overloaded
+//		std::visit(overloaded{
+//			[](int arg) { std::cout << arg << ' '; },
+//			[](double arg) { std::cout << arg << ' '; },
+//			[](const std::string& arg) { std::cout << arg << ' '; }
+//			}, v);
+//	}
+//
+//	return 0;
+//}
