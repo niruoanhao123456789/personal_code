@@ -331,3 +331,233 @@ struct ListNode {
 //        return head;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/sort-list/description/
+/**
+ * Definition for singly-linked list.
+ * struct ListNode {
+ *     int val;
+ *     ListNode *next;
+ *     ListNode() : val(0), next(nullptr) {}
+ *     ListNode(int x) : val(x), next(nullptr) {}
+ *     ListNode(int x, ListNode *next) : val(x), next(next) {}
+ * };
+ */
+ //class Solution {
+ //public:
+ //    ListNode* sortList(ListNode* head) {
+ //        if (!head || !head->next)
+ //            return head;
+ //
+ //        ListNode* head2 = middleNone(head);
+ //
+ //        head = sortList(head);
+ //        head2 = sortList(head2);
+ //
+ //        return mergeTwoLists(head, head2);
+ //    }
+ //
+ //    ListNode* middleNone(ListNode* head)
+ //    {
+ //        ListNode* slow = head, * fast = head, * prev = head;
+ //        while (fast && fast->next)
+ //        {
+ //            prev = slow;
+ //            fast = fast->next->next;
+ //            slow = slow->next;
+ //        }
+ //        prev->next = nullptr;
+ //
+ //        return slow;
+ //    }
+ //
+ //    ListNode* mergeTwoLists(ListNode* pl1, ListNode* pl2)
+ //    {
+ //        if (!pl1)
+ //            return pl2;
+ //        if (!pl2)
+ //            return pl1;
+ //        ListNode* head = nullptr, * tail = nullptr;
+ //        if (pl1->val < pl2->val)
+ //        {
+ //            tail = head = pl1;
+ //            pl1 = pl1->next;
+ //        }
+ //        else
+ //        {
+ //            tail = head = pl2;
+ //            pl2 = pl2->next;
+ //        }
+ //
+ //        while (pl1 && pl2)
+ //        {
+ //            if (pl1->val < pl2->val)
+ //            {
+ //                tail->next = pl1;
+ //                tail = pl1;
+ //                pl1 = pl1->next;
+ //            }
+ //            else
+ //            {
+ //                tail->next = pl2;
+ //                tail = pl2;
+ //                pl2 = pl2->next;
+ //            }
+ //        }
+ //        if (pl1)
+ //            tail->next = pl1;
+ //        if (pl2)
+ //            tail->next = pl2;
+ //
+ //        return head;
+ //    }
+ //};
+
+
+// https://leetcode.cn/problems/lru-cache/description/
+//struct DLinkedNode
+//{
+//    DLinkedNode()
+//        :key(0)
+//        , val(0)
+//        , prev(nullptr)
+//        , next(nullptr)
+//    {
+//    }
+//
+//    DLinkedNode(int _key, int _value)
+//        :key(_key)
+//        , val(_value)
+//        , prev(nullptr)
+//        , next(nullptr)
+//    {
+//    }
+//
+//    int key, val;
+//    DLinkedNode* prev;
+//    DLinkedNode* next;
+//};
+//
+//class LRUCache {
+//private:
+//    int _capacity;
+//    int _size;
+//    DLinkedNode* head;
+//    unordered_map<int, DLinkedNode*> cache;
+//public:
+//    LRUCache(int capacity)
+//        :_capacity(capacity)
+//        , _size(0)
+//    {
+//        // 使用哨兵头结点
+//        head = new DLinkedNode();
+//        head->next = head->prev = head;
+//    }
+//
+//    int get(int key) {
+//        if (!cache.count(key))
+//            return -1;
+//
+//        DLinkedNode* node = cache[key];
+//        moveToHead(node);
+//
+//        return node->val;
+//    }
+//
+//    void put(int key, int value) {
+//        if (!cache.count(key))
+//        {
+//            // key不存在创建新的节点
+//            DLinkedNode* node = new DLinkedNode(key, value);
+//            cache[key] = node;
+//            _size++;
+//            addToHead(node);
+//
+//            if (_size > _capacity)
+//            {
+//                // 超出容量删除双向链表的尾节点
+//                DLinkedNode* tail = removeTail();
+//                cache.erase(tail->key);
+//                delete tail;
+//                _size--;
+//            }
+//        }
+//        else
+//        {
+//            DLinkedNode* node = cache[key];
+//            node->val = value;
+//            moveToHead(node);
+//        }
+//    }
+//
+//    void addToHead(DLinkedNode* node)
+//    {
+//        node->prev = head;
+//        node->next = head->next;
+//        node->next->prev = node;
+//        head->next = node;
+//    }
+//
+//    void removeNode(DLinkedNode* node)
+//    {
+//        node->prev->next = node->next;
+//        node->next->prev = node->prev;
+//    }
+//
+//    void moveToHead(DLinkedNode* node)
+//    {
+//        removeNode(node);
+//        addToHead(node);
+//    }
+//
+//    DLinkedNode* removeTail()
+//    {
+//        DLinkedNode* node = head->prev;
+//        removeNode(node);
+//        return node;
+//    }
+//
+//    ~LRUCache()
+//    {
+//        delete head;
+//    }
+//};
+
+
+// https://leetcode.cn/problems/flatten-binary-tree-to-linked-list/description/
+/**
+ * Definition for a binary tree node.
+ * struct TreeNode {
+ *     int val;
+ *     TreeNode *left;
+ *     TreeNode *right;
+ *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
+ *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
+ * };
+ */
+//class Solution {
+//public:
+//    void flatten(TreeNode* root) {
+//        // 寻找前驱节点(左子树的最右节点)
+//        // 直接把左子树的最右节点连接到根的右节点，再把根的右子树连接改成左子树，根移动到右节点，依次循环到null也就是右子树的底部
+//        while (root)
+//        {
+//            // 寻找前驱节点
+//            TreeNode* move = root->left;
+//            while (move && move->right)
+//            {
+//                move = move->right;
+//            }
+//            if (move)
+//            {
+//                move->right = root->right;
+//                root->right = root->left;
+//                root->left = nullptr;
+//            }
+//            root = root->right;
+//        }
+//
+//    }
+//};

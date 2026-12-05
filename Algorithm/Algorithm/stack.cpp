@@ -196,3 +196,27 @@ using namespace std;
 //            return false;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/resulting-string-after-adjacent-removals/description/
+//class Solution {
+//public:
+//    string resultingString(string s) {
+//        string st;
+//
+//        auto is_consecutive = [](char x, char y)->bool {
+//            int dis = abs(x - y);
+//            return dis == 1 || dis == 25;
+//            };
+//
+//        for (auto& ch : s)
+//        {
+//            if (!st.empty() && is_consecutive(ch, st.back()))
+//                st.pop_back();
+//            else
+//                st += ch;
+//        }
+//
+//        return st;
+//    }
+//};
