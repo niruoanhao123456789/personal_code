@@ -1802,6 +1802,62 @@ using namespace std;
 //};
 
 
+// https://leetcode.cn/problems/maximum-number-of-items-from-sale-ii/description/
+//class Solution {
+//public:
+//    int maximumSaleItems(vector<vector<int>>& items, int budget) {
+//        int n = items.size();
+//        vector<int> cnt_factor(n + 1);
+//        int min_price = INT_MAX;
+//        for (auto& e : items)
+//        {
+//            cnt_factor[e[0]]++;
+//            min_price = min(min_price, e[1]);
+//        }
+//
+//        vector<int> cnt_multi(n + 1);
+//        vector<pair<int, int>> a;
+//
+//        for (auto& e : items)
+//        {
+//            int factor = e[0], price = e[1];
+//            // 贪心，用最小的价格买
+//            if (price >= min_price * 2)
+//            {
+//                continue;
+//            }
+//
+//            int& cnt = cnt_multi[factor];
+//            if (!cnt)
+//            {
+//                for (int j = factor;j <= n;j += factor)
+//                {
+//                    cnt += cnt_factor[j];
+//                }
+//            }
+//
+//            if (cnt > 1)
+//            {
+//                a.emplace_back(price, cnt - 1); // factor 的倍数不包括该物品
+//            }
+//        }
+//
+//        sort(a.begin(), a.end());
+//        int ret = 0;
+//        for (auto& [price, cnt] : a)
+//        {
+//            if (budget < price)
+//                break;
+//            int c = min(cnt, budget / price);
+//            budget -= price * c;
+//            ret += c * 2;
+//        }
+//
+//        return ret + budget / min_price; // 剩余的钱买最便宜的物品
+//    }
+//};
+
+
 // 完全背包
 //
 // https://www.nowcoder.com/practice/237ae40ea1e84d8980c1d5666d1c53bc?tpId=230&tqId=2032575&ru=/exam/oj&qru=/ta/dynamic-programming/question-ranking&sourceUrl=%2Fexam%2Foj%3Fpage%3D1%26tab%3D%25E7%25AE%2597%25E6%25B3%2595%25E7%25AF%2587%26topicId%3D196
