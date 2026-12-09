@@ -892,3 +892,32 @@ using namespace std;
 //        return s;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/description/
+//class Solution {
+//public:
+//    int minimumBuckets(string hamsters) {
+//        int ret = 0;
+//        int lastFood = -2;
+//        int n = hamsters.size();
+//        // 贪心，如果仓鼠右边有位置则优先放食物
+//        for (int i = 0;i < n;i++) {
+//            if (i < n && hamsters[i] == '.')
+//                continue;
+//            if (lastFood == i - 1)
+//                continue;
+//            else if (i + 1 < n && hamsters[i + 1] == '.') {
+//                lastFood = i + 1;
+//                ret++;
+//            }
+//            else if (i > 0 && hamsters[i - 1] == '.') {
+//                // 无右边位置，考虑左边
+//                ret++;
+//            }
+//            else
+//                return -1;
+//        }
+//        return ret;
+//    }
+//};

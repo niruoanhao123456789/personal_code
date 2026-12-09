@@ -116,3 +116,31 @@ using namespace std;
 //        return ret;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/first-missing-positive/description/
+//class Solution {
+//public:
+//    int firstMissingPositive(vector<int>& nums) {
+//        // 原地哈希就相当于，让每个数字n都回到下标为n-1的家里。
+//        // 而那些没有回到家里的就成了孤魂野鬼流浪在外，他们要么是根本就没有自己的家（数字小于等于0或者大于nums.size()），要么是自己的家被别人占领了（出现了重复）。
+//        // 这些流浪汉被临时安置在下标为i的空房子里，之所以有空房子是因为房子i的主人i+1失踪了（数字i+1缺失）。
+//        // 因此通过原地构建哈希让各个数字回家，我们就可以找到原始数组中重复的数字还有消失的数字。
+//
+//        // 用置换的方式实现原地hash 
+//        int n = nums.size();
+//        for (int i = 0;i < n;i++)
+//        {
+//            while (nums[i] > 0 && nums[i] <= n && nums[nums[i] - 1] != nums[i]) {
+//                swap(nums[nums[i] - 1], nums[i]);
+//            }
+//        }
+//        for (int i = 0;i < n;i++)
+//        {
+//            if (nums[i] != i + 1)
+//                return i + 1;
+//        }
+//
+//        return n + 1;
+//    }
+//};
