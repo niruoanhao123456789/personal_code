@@ -238,3 +238,36 @@ using namespace std;
 //        return ret == INT_MAX ? -1 : ret;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/path-sum-iii/description/
+//class Solution {
+//public:
+//    using ll = long long;
+//    int ret = 0;
+//    int pathSum(TreeNode* root, int targetSum) {
+//        if (!root)
+//            return ret;
+//
+//        vector<ll> prefix_sum;
+//        prefix_sum.emplace_back(0);
+//        dfs(root, targetSum, prefix_sum);
+//        return ret;
+//    }
+//
+//    void dfs(TreeNode* root, int targetSum, vector<ll>& prefix_sum)
+//    {
+//        if (!root)
+//            return;
+//        prefix_sum.emplace_back(prefix_sum.back() + root->val);
+//        int n = prefix_sum.size();
+//        for (int i = 0;i < n - 1;i++)
+//        {
+//            if (prefix_sum.back() - prefix_sum[i] == targetSum)
+//                ret++;
+//        }
+//        dfs(root->left, targetSum, prefix_sum);
+//        dfs(root->right, targetSum, prefix_sum);
+//        prefix_sum.pop_back();
+//    }
+//};
