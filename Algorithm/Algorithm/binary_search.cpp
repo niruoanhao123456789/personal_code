@@ -2,6 +2,7 @@
 #include<string>
 #include<vector>
 #include<algorithm>
+#include<functional>
 using namespace std;
 
 // 在数据存在二段性下使用
@@ -263,3 +264,71 @@ using namespace std;
 //
 //	return 0;
 //}
+
+
+// https://leetcode.cn/problems/search-in-rotated-sorted-array/description/
+//class Solution {
+//public:
+//    int search(vector<int>& nums, int target) {
+//        int n = nums.size();
+//        int left = 0, right = n - 1;
+//        while (left <= right)
+//        {
+//            int mid = (right - left + 1) / 2 + left;
+//            if (nums[mid] == target)
+//                return mid;
+//            if (nums[0] <= nums[mid])
+//            {
+//                if (nums[0] <= target && target < nums[mid]) {
+//                    right = mid - 1;
+//                }
+//                else {
+//                    left = mid + 1;
+//                }
+//            }
+//            else
+//            {
+//                if (nums[mid] < target && target <= nums[n - 1]) {
+//                    left = mid + 1;
+//                }
+//                else {
+//                    right = mid - 1;
+//                }
+//            }
+//        }
+//
+//        return -1;
+//    }
+//
+//};
+
+
+// https://leetcode.cn/problems/median-of-two-sorted-arrays/description/
+//class Solution {
+//public:
+//    double findMedianSortedArrays(vector<int>& nums1, vector<int>& nums2) {
+//        int m = nums1.size(), n = nums2.size();
+//        int left = (m + n + 1) / 2, right = (m + n + 2) / 2;
+//
+//        std::function<int(int, int, int)> findKth = [&](int i, int j, int k)->int
+//            {
+//                if (i >= nums1.size())
+//                    return nums2[j + k - 1]; // nums1为空数组
+//                if (j >= nums2.size())
+//                    return nums1[i + k - 1];
+//                if (k == 1)
+//                    return min(nums1[i], nums2[j]);
+//
+//                int midVal1 = (i + k / 2 - 1 < nums1.size()) ? nums1[i + k / 2 - 1] : INT_MAX;
+//                int midVal2 = (j + k / 2 - 1 < nums2.size()) ? nums2[j + k / 2 - 1] : INT_MAX;
+//                if (midVal1 < midVal2)
+//                    return findKth(i + k / 2, j, k - k / 2);
+//                else
+//                    return findKth(i, j + k / 2, k - k / 2);
+//
+//            };
+//
+//
+//        return (findKth(0, 0, left) + findKth(0, 0, right)) / 2.0;
+//    }
+//};
