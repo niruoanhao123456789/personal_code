@@ -255,11 +255,11 @@ using namespace std;
 // 概念 HashType 的声明可以被符合以下条件的任意类型 T 满⾜：
 // 对于 T 类型的值 a，表达式 std::hash<T>{}(a) 可以编译并且它的结果可以转换到
 // std::size_t
-template<typename T>
-concept HashType = requires(T a)
-{
-	{ std::hash<T>{}(a) }->std::convertible_to<size_t>;
-};
+//template<typename T>
+//concept HashType = requires(T a)
+//{
+//	{ std::hash<T>{}(a) }->std::convertible_to<size_t>;
+//};
 
 // 受约束的类模板
 //template<HashType K,class HashFunc = std::hash<K>>
@@ -311,54 +311,54 @@ concept HashType = requires(T a)
 //}
 
 // 使⽤概念解决⼀些模板匹配问题
-template<typename T>
-concept IteratorType = requires(T it)
-{
-	++it;
-	*it;
-};
-
-namespace bit
-{
-	template<class T>
-	class vector
-	{
-	public:
-		typedef T* iterator;
-		// 强制编译器⽣成默认构造
-		vector() = default;
-		// 函数模板
-		// 任意类型容器迭代器初始化
-		//template <IteratorType InputIterator>
-		template <typename InputIterator>
-		vector(InputIterator first, InputIterator last)
-		{
-			while (first != last)
-			{
-				push_back(*first);
-				++first;
-			}
-		} 
-		vector(size_t n, const T& val = T())
-		{
-		}
-		void push_back(const T& x)
-		{
-		}
-	private:
-		iterator _start = nullptr;
-		iterator _finish = nullptr;
-		iterator _endofstorage = nullptr;
-	};
-} 
-
-int main()
-{
-	bit::vector<int> v7(10, 1);
-	bit::vector<size_t> v9(10, 1);
-
-	return 0;
-}
+//template<typename T>
+//concept IteratorType = requires(T it)
+//{
+//	++it;
+//	*it;
+//};
+//
+//namespace bit
+//{
+//	template<class T>
+//	class vector
+//	{
+//	public:
+//		typedef T* iterator;
+//		// 强制编译器⽣成默认构造
+//		vector() = default;
+//		// 函数模板
+//		// 任意类型容器迭代器初始化
+//		//template <IteratorType InputIterator>
+//		template <typename InputIterator>
+//		vector(InputIterator first, InputIterator last)
+//		{
+//			while (first != last)
+//			{
+//				push_back(*first);
+//				++first;
+//			}
+//		} 
+//		vector(size_t n, const T& val = T())
+//		{
+//		}
+//		void push_back(const T& x)
+//		{
+//		}
+//	private:
+//		iterator _start = nullptr;
+//		iterator _finish = nullptr;
+//		iterator _endofstorage = nullptr;
+//	};
+//} 
+//
+//int main()
+//{
+//	bit::vector<int> v7(10, 1);
+//	bit::vector<size_t> v9(10, 1);
+//
+//	return 0;
+//}
 
 // SFINAE是Substitution Failure Is Not An Error的缩写，翻译为替换失败不是错误，
 // 通过模板替换失败静默排除候选函数，实现编译期条件分支。本质是技巧性机制 ，依赖模板实例化规则如std::enable_if、decltype等
@@ -369,6 +369,10 @@ int main()
 //// C++17：使⽤enable_if约束整型参数
 //template<typename T, typename = std::enable_if_t<std::is_integral_v<T>>>
 //void foo(T x) {}
+// 
+
+
 //// C++20：使⽤concept约束
 //template<std::integral T>
 //void foo(T x) {}
+// 概念本质上是⼀个编译时谓词，⽤于验证模板参数是否满⾜特定要求。概念会在模板实例化前检查类型是否满⾜条件
