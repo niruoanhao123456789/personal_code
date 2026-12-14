@@ -1,5 +1,6 @@
 #include"BinaryTree.h"
 #include"Queue.h"
+
 //¡°¸ù×óÓÒ¡±
 void PreOrder(BTNode* root)
 {

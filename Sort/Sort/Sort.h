@@ -3,6 +3,7 @@
 #include<assert.h>
 #include<stdlib.h>
 #include<time.h>
+#define _CRT_SECURE_NO_WARNINGS 1
 
 //—°‘Ò≈≈–Ú
 void SelectSort(int* arr, int sizeNum);

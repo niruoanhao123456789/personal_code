@@ -1,2 +1,19 @@
 ﻿  习题训练.c
-  test 7.17 .c.vcxproj -> D:\code\gitee_my_personal_code\test 7.17 .c\x64\Debug\test 7.17 .c.exe
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4388,20): error C2143: 语法错误: 缺少“)”(在“!”的前面)
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4388,32): error C2059: 语法错误:“)”
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4388,34): error C2143: 语法错误: 缺少“;”(在“{”的前面)
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4389,12): error C2065: “a”: 未声明的标识符
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4389,12): error C2057: 应输入常量表达式
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4389,12): error C2466: 不能分配常量大小为 0 的数组
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4390,12): error C2065: “a”: 未声明的标识符
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4390,12): error C2057: 应输入常量表达式
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4390,12): error C2466: 不能分配常量大小为 0 的数组
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4391,12): error C2065: “a”: 未声明的标识符
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4391,12): error C2057: 应输入常量表达式
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4391,12): error C2466: 不能分配常量大小为 0 的数组
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4392,6): error C2065: “a”: 未声明的标识符
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4393,10): error C2059: 语法错误:“)”
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4393,21): error C3873: “0x201c”: 不允许将此字符作为标识符的第一个字符
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4393,36): error C2017: 非法的转义序列
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4393,37): error C3872: “0x201d”: 此字符不允许在标识符中使用
+D:\code\gitee_my_personal_code\test 7.17 .c\test 7.17 .c\习题训练.c(4377,1): error C1075: “{”: 未找到匹配令牌

@@ -1,5 +1,6 @@
 #pragma once
 #include<iostream>
+#include <utility> 
 
 namespace my_list
 {
@@ -420,6 +421,26 @@ namespace my_list
 			insert(end(),x);
 		}
 
+		//// 不是万能引用
+		//// 因为T是list的参数，list<bit::string>实例化时，T就确定了。
+		//void push_back(T&& x)
+		//{
+		//	insert(end(), move(x));
+		//}
+
+		//template <class... Args>
+		//void emplace_back(Args&&... args);
+
+		// 万能引用
+		template<class X>
+		void push_back(X&& x)
+		{
+			// 保持x的属性往下传递
+			// 实例化push_back(bit::string&& x)，保持右值属性往下传递
+			// 实例化push_back(bit::string& x)，保持左值属性往下传递
+			insert(end(), std::forward<X>(x));
+		}
+
 		//void push_front(const T& x)
 		//{
 		//	Node* newnode = new Node(x);
@@ -474,17 +495,48 @@ namespace my_list
 			erase(begin());
 		}
 
-		void insert(iterator pos, const T& x)
+		//void insert(iterator pos, const T& x)
+		//{
+		//	Node* cur = pos._node;
+		//	Node* prev = cur->_prev;
+		//	Node* newnode = new Node(x);
+
+		//	prev->_next = newnode;
+		//	newnode->_prev = prev;
+		//	newnode->_next = cur;
+		//	cur->_prev = newnode;
+		//	_size++;
+		//}
+
+		//void insert(iterator pos, T&& x)
+		//{
+		//	Node* cur = pos._node;
+		//	Node* prev = cur->_prev;
+		//	Node* newnode = new Node(move(x));
+
+		//	// prev newnode cur
+		//	prev->_next = newnode;
+		//	newnode->_prev = prev;
+		//	newnode->_next = cur;
+		//	cur->_prev = newnode;
+
+		//	++_size;
+		//}
+
+		template<class X>
+		void insert(iterator pos, X&& x)
 		{
 			Node* cur = pos._node;
 			Node* prev = cur->_prev;
-			Node* newnode = new Node(x);
+			Node* newnode = new Node(std::forward<X>(x));
 
+			// prev newnode cur
 			prev->_next = newnode;
 			newnode->_prev = prev;
 			newnode->_next = cur;
 			cur->_prev = newnode;
-			_size++;
+
+			++_size;
 		}
 
 		iterator erase(iterator pos)

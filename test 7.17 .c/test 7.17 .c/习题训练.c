@@ -2474,7 +2474,7 @@ int main()
 //		arr[i][i] = 1;
 //		for (j = 1; j < i; j++)
 //		{
-//			if (i >= 2)
+//			if (i >= j)
 //			{
 //				arr[i][j] = arr[i - 1][j - 1] + arr[i - 1][j];
 //			}
@@ -2482,7 +2482,7 @@ int main()
 //	}
 //	for (i = 0; i < n; i++)
 //	{
-//		for (j = 0; j <= i; j++)
+//		for (j = 0; j <=i; j++)
 //		{
 //			printf("%d ", arr[i][j]);
 //		}

@@ -32,10 +32,11 @@
               "RelativeDocumentMoniker": "DoubleList.c\\List.h",
               "ToolTip": "D:\\code\\gitee_my_personal_code\\List.c\\DoubleList.c\\DoubleList.c\\List.h",
               "RelativeToolTip": "DoubleList.c\\List.h",
-              "ViewState": "AgIAAAkAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000680|",
               "WhenOpened": "2025-03-22T02:57:08.275Z",
-              "IsPinned": true
+              "IsPinned": true,
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -45,7 +46,7 @@
               "RelativeDocumentMoniker": "DoubleList.c\\List.c",
               "ToolTip": "D:\\code\\gitee_my_personal_code\\List.c\\DoubleList.c\\DoubleList.c\\List.c",
               "RelativeToolTip": "DoubleList.c\\List.c",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAFAAAAAAAAAA==",
+              "ViewState": "AgIAAAwAAAAAAAAAAAAAAB4AAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2025-03-22T02:57:19.933Z",
               "IsPinned": true,
@@ -59,7 +60,7 @@
               "RelativeDocumentMoniker": "DoubleList.c\\test.c",
               "ToolTip": "D:\\code\\gitee_my_personal_code\\List.c\\DoubleList.c\\DoubleList.c\\test.c",
               "RelativeToolTip": "DoubleList.c\\test.c",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAUAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000423|",
               "WhenOpened": "2025-03-22T02:56:07.485Z",
               "EditorCaption": ""
