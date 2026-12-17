@@ -220,3 +220,30 @@ using namespace std;
 //        return st;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/daily-temperatures/description/
+//class Solution {
+//public:
+//    vector<int> dailyTemperatures(vector<int>& temperatures) {
+//        int n = temperatures.size();
+//        if (n == 1)
+//            return { 0 };
+//        stack<int> st; // 存温度下标
+//        vector<int> ans(n);
+//        for (int i = 0;i < n;i++)
+//        {
+//            while (!st.empty() && temperatures[st.top()] < temperatures[i])
+//            {
+//                int j = st.top();
+//                st.pop();
+//                ans[j] = i - j;
+//            }
+//            st.push(i);
+//        }
+//
+//        return ans;
+//    }
+//};
+
+
