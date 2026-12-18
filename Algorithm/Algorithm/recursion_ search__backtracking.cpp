@@ -1575,3 +1575,83 @@ using namespace std;
 //        return root;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/binary-tree-maximum-path-sum/
+//class Solution {
+//public:
+//    int ret = INT_MIN;
+//    int maxPathSum(TreeNode* root) {
+//        if (!root)
+//            return 0;
+//        dfs(root);
+//
+//        return ret;
+//    }
+//
+//    int dfs(TreeNode* root)
+//    {
+//        if (!root)
+//            return 0;
+//
+//        int left_sum = dfs(root->left), right_sum = dfs(root->right);
+//        int maxsum = max(left_sum, right_sum);
+//        ret = max(ret, left_sum + right_sum + root->val);
+//        if (maxsum > 0)
+//        {
+//            ret = max(ret, maxsum + root->val);
+//            return maxsum + root->val;
+//        }
+//        else
+//        {
+//            ret = max(ret, root->val);
+//            return root->val;
+//        }
+//    }
+//};
+
+
+// https://leetcode.cn/problems/palindrome-partitioning/description/
+//class Solution {
+//public:
+//    bool isPalindrome(string& substr)
+//    {
+//        int left = 0, right = substr.size() - 1;
+//        while (left <= right)
+//        {
+//            if (substr[left++] != substr[right--])
+//                return false;
+//        }
+//        return true;
+//    }
+//
+//    vector<vector<string>> partition(string s) {
+//        int n = s.size();
+//        vector<string> path;
+//        vector<vector<string>> ret;
+//
+//        auto dfs = [&](this auto& dfs, int pos) {
+//            if (pos == n) {
+//                ret.emplace_back(path);
+//                return;
+//            }
+//
+//            // 枚举字串结束的位置,即i的位置
+//            for (int i = pos;i < n;i++)
+//            {
+//
+//                string substr = s.substr(pos, i - pos + 1);
+//                if (isPalindrome(substr)) {
+//                    path.emplace_back(substr);
+//                    dfs(i + 1);
+//                    path.pop_back();
+//                }
+//
+//            }
+//            };
+//        dfs(0);
+//
+//        return ret;
+//    }
+//
+//};
