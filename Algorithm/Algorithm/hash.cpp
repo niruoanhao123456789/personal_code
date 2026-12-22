@@ -144,3 +144,23 @@ using namespace std;
 //        return n + 1;
 //    }
 //};
+
+
+// https://leetcode.cn/problems/minimum-deletions-for-at-most-k-distinct-characters/
+//class Solution {
+//public:
+//    int minDeletion(string s, int k) {
+//        int count[26] = { 0 };
+//        for (auto& ch : s)
+//        {
+//            count[ch - 'a']++;
+//        }
+//        ranges::sort(count);
+//        int ret = 0;
+//        for (int i = 0;i < 26 - k;i++)
+//        {
+//            ret += count[i];
+//        }
+//        return ret;
+//    }
+//};
