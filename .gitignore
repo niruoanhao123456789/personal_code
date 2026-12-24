@@ -30,3 +30,9 @@
 *.exe
 *.out
 *.app
+
+*.ipch
+*.json
+*.vsidx
+*.tlog
+*.command
