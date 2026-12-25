@@ -4,6 +4,8 @@
 #include <string>
 #include <list>
 #include <vector>
+#include <iterator>
+#include <string_view>
 
 // <format> 头⽂件提供了⼀个现代、类型安全、⾼性能的⽂本格式化⽅法，旨在取代 C ⻛格的printf系列函数和 C++ 传统的iostream 系列类在某些场景下的使⽤
 // std::format  的⽬标是兼具  printf  的性能、简洁性和  iostream  的类型安全性
@@ -114,24 +116,157 @@
 // 宽度[width]  指定最⼩字段宽度
 // 精度[.precision]  对于不同的类型，精度有不同的含义
 
+//int main()
+//{
+//	int num = 42;
+//	std::cout << std::format("|{:06}|\n", num);
+//	std::cout << std::format("|{:08}|\n", num);
+//
+//	std::cout << std::format("|{:08.2f}|\n", 3.14);
+//
+//	std::string text = "hello";
+//	int number = 123;
+//	
+//	// 固定宽度
+//	std::cout << std::format("|{:10}|\n", text);
+//	std::cout << std::format("|{:10}|\n", number);
+//
+//	// 动态宽度
+//	int width = 15;
+//
+//	std::cout << std::format("|{:{}}|\n", text, width);
+//	std::cout << std::format("|{:{}}|\n", number, width);
+//
+//	// 结合对齐
+//	std::cout << std::format("|{:>10}|\n", text);
+//	std::cout << std::format("|{:<10}|\n", number);
+//
+//	// 浮点数精度
+//	double pi = 3.141592653589793;
+//	std::cout << std::format("默认: {}\n", pi); // 默认:3.141592653589793
+//	std::cout << std::format("两位⼩数: {:.2f}\n", pi); // 两位⼩数: 3.14
+//	std::cout << std::format("五位⼩数: {:.5f}\n", pi); // 五位⼩数: 3.14159
+//	// 科学计数法精度
+//	std::cout << std::format("科学计数: {:.2e}\n", pi); // 科学计数:3.14e+00
+//	// 字符串精度（最⼤字符数）
+//	std::string long_text = "Hello, World!";
+//	std::cout << std::format("截断: {:.5}\n", long_text); // 截断: Hello
+//	// 通⽤格式，保留⼏位有效数字
+//	std::cout << std::format("通⽤: {:.4g}\n", 123.456); // 通⽤: 123
+//	std::cout << std::format("通⽤: {:.3g}\n", 0.00123); // 通⽤: 0.00123
+//
+//	return 0;
+//}
+
+// 类型  [type] ，指定如何解释和格式化数据
+//int main()
+//{
+//	int num = 42;
+//
+//	std::cout << std::format("⼗进制: {}\n", num); // ⼗进制: 42
+//	std::cout << std::format("⼆进制: {:b}\n", num); // ⼆进制: 101010
+//	std::cout << std::format("⼆进制: {:#B}\n", num); // ⼆进制: 0B101010
+//	std::cout << std::format("⼋进制: {:o}\n", num); // ⼋进制: 52
+//	std::cout << std::format("⼗六进制: {:x}\n", num); // ⼗六进制: 2a
+//	std::cout << std::format("⼗六进制: {:X}\n", num); // ⼗六进制: 2A
+//
+//	double value = 123.456789;
+//
+//	std::cout << std::format("默认: {}\n", value); // 默认: 123.456789
+//	std::cout << std::format("定点: {:f}\n", value); // 定点: 123.456789
+//	std::cout << std::format("科学: {:e}\n", value); // 科学:1.234568e+02
+//	std::cout << std::format("通⽤: {:g}\n", value); // 通⽤: 123.457
+//	std::cout << std::format("⼗六进制: {:a}\n", value); // ⼗六进制:0x1.edd3c07fb4b69p+6
+//
+//	// ⼤写版本
+//	std::cout << std::format("科学: {:E}\n", value); // 科学:1.234568E+02
+//	std::cout << std::format("⼗六进制: {:A}\n", value); // ⼗六进制:0X1.EDD3C07FB4B69P+6
+//
+//	char ch = 'A';
+//	const char* cstr = "Hello";
+//	std::string str = "World";
+//
+//	std::cout << std::format("字符: {}\n", ch); // 字符: A
+//	std::cout << std::format("C字符串: {}\n", cstr); // C字符串: Hello
+//	std::cout << std::format("字符串: {}\n", str); // 字符串: World
+//	std::cout << std::format("字符ASCII: {:d}\n", ch); // 字符ASCII: 65
+//	std::cout << std::format("字符⼗六进制: {:x}\n", ch); // 字符⼗六进制: 41
+//
+//	bool flag = true;
+//	std::cout << std::format("默认: {}\n", flag); // 默认: true
+//	std::cout << std::format("数字: {:d}\n", flag); // 数字: 1
+//	std::cout << std::format("字符串: {:s}\n", flag); // 字符串: true
+//
+//	return 0;
+//}
+
+// format_to⽤法跟format类似，这个函数将格式化结果输出到⼀个迭代器指定的输出缓冲区，避免了拷⻉  std::string  对象的开销，对于⾼性能场景⾮常有⽤。
+// 
+// std::formatted_size  函数计算格式化后的字符串⼤⼩（字符数），⽽不实际⽣成字符串。这在需要预先分配精确⼤⼩的缓冲区时⾮常有⽤。
+// 
+// format_to_n类似于 format_to ，但会限制最⼤输出字符数，防⽌缓冲区溢出
+
+//int main()
+//{
+//	std::string str1;
+//	str1.resize(100);
+//
+//	auto iter = std::format_to(str1.begin(), "hello ,{}! Thr answer is {}.\n", "world", 42);
+//
+//	// 计算实际写入的字符数，并调整string大小
+//	str1.resize(iter - str1.begin());
+//	std::cout << str1 << std::endl;
+//
+//	// 不确定format的串是多⻓
+//	// std::back_inserter 是⼀个函数模板，它创建⼀个输出迭代器，当向这个迭代器赋值时，它会⾃动调⽤容器的 push_back ⽅法来添加元素
+//	std::string str2;
+//	std::format_to(std::back_inserter(str2), "hello, {}! The answer is {}.", "world", 42);
+//
+//	std::vector<int> vec;
+//	auto inserter = std::back_inserter(vec);
+//
+//	*inserter = 10; // 底层会转换为调⽤vec.push_back(10)
+//	*inserter = 20;
+//	*inserter = 30;
+//
+//	for (int x : vec)
+//		std::cout << x << " ";
+//	std::cout << std::endl;
+//
+//	// 直接插入到输出流
+//	std::format_to(std::ostream_iterator<char>(std::cout), "hello, {}! The answer is {}.\n", "world", 42);
+//
+//	// 会限制最⼤输出字符数，防⽌缓冲区溢出。
+//	std::string str3;
+//	str3.resize(20);
+//	// 使⽤ string 的迭代器作为输出位置
+//	std::format_to_n(str3.begin(), 20, "Hello, {}! The answer is {}.", "World",42);
+//	std::cout << str3 << std::endl; // 输出被截断的字符串
+//
+//
+//	return 0;
+//}
+
+
+// std::vformat  跟  std::format  的功能⼀样，不过他的两个参数不太⼀样，第⼀个是string_view，
+// 第⼆个是打包的参数包(std::format_args) ⽽不是可变参数列表，主要⽤于需要将格式化参数打包后传递的场景
+//
+// std::make_format_args 的设计是为了存储参数的引⽤⽽不是拷⻉值，如果允许右值，会导致悬空引⽤，
+// 所以他的参数必须是左值⽽不能是右值，另外也要注意他打包的参数的⽣命周期问题，
+// 如果format_args对象的⽣命周期超过了打包参数的⽣命周期，也会存在问题
+
 int main()
 {
-	int num = 42;
-	std::cout << std::format("|{:06}|\n", num);
-	std::cout << std::format("|{:08}|\n", num);
+	std::string_view format_str = "hello, {}! the answer is {}.";
 
-	std::cout << std::format("|{:08.2f}|\n", 3.14);
+	const char* str = "hello world";
+	int x = 42;
+	auto args = std::make_format_args(str, x);
 
-	std::string text = "hello";
-	int number = 123;
-	
-	// 固定宽度
-	std::cout << std::format("|{:10}|\n", text);
-	std::cout << std::format("|{:10}|\n", number);
-
-	// 动态宽度
-	int width = 15;
-
+	// 使用参数包进行格式化
+	std::string ret = std::vformat(format_str, args);
+	std::cout << ret << std::endl;
 
 	return 0;
 }
+
